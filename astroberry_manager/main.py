@@ -39,7 +39,7 @@ from .location import getLocation
 from .weather import getWeather
 from .almanac import getAlmanac
 from .equipment import getEquipment, setEquipment
-from .system import getSystemReports, getSystemReportOnce, runSystemUpdate, runSystemBackup, runSystemRestore, runSystemRestart, runSystemShutdown, process_status, getCA
+from .system import getSystemReports, getSystemReportOnce, runSystemUpdate, runSystemBackup, runSystemRestore, runSystemRestart, runSystemShutdown, process_status, getCA, ledsON, ledsOFF
 
 __author__ = 'Radek Kaczorek'
 __copyright__ = 'Copyright 2026, Radek Kaczorek'
@@ -168,6 +168,10 @@ def system(data):
         runSystemShutdown(socketio)
     elif data['action'] == "info":
         getSystemReportOnce(socketio)
+    elif data['action'] == "ledson":
+        ledsON(socketio)
+    elif data['action'] == "ledsoff":
+        ledsOFF(socketio)
     else:
         return
 

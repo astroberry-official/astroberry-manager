@@ -1,3 +1,12 @@
+astroberry-manager (1.2.1) main; urgency=medium
+
+  * Fix requirements
+  * Fix incorrect display of location coordinates
+  * Add LEDs control feature
+  * Migrate config to LocalStorage
+
+ -- Astroberry <contact@astroberry.io>  Wed, 16 Dec 2026 00:04:18 +0100
+
 astroberry-manager (1.2) main; urgency=medium
 
   * Fix GPS not updating in Location Panel
