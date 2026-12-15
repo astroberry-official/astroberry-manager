@@ -302,3 +302,13 @@ def getCA():
     except:
         pass
     return json['root_certificate'].encode()
+
+def ledsOFF(socketio):
+    subprocess.check_output("echo none | sudo tee /sys/class/leds/ACT/trigger", shell=True)
+    subprocess.check_output("echo 0 | sudo tee /sys/class/leds/ACT/brightness", shell=True)
+    subprocess.check_output("echo none | sudo tee /sys/class/leds/PWR/trigger", shell=True)
+    subprocess.check_output("echo 0 | sudo tee /sys/class/leds/PWR/brightness", shell=True)
+
+def ledsON(socketio):
+    subprocess.check_output("echo default | sudo tee /sys/class/leds/ACT/trigger", shell=True)
+    subprocess.check_output("echo default | sudo tee /sys/class/leds/PWR/trigger", shell=True)

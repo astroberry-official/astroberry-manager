@@ -100,6 +100,8 @@ function systemEvents() {
             $('#target_autohide').prop("checked", config.target_autohide);
         if (config.use_system_loctime !== undefined && config.use_system_loctime !== null)
             $('#system_timeloc').prop("checked", config.use_system_loctime);
+        if (config.enable_leds !== undefined && config.enable_leds !== null)
+            $('#leds_enable').prop("checked", config.enable_leds);
     } else { // defaults
         $('#telescope_coordinates_enable').prop("checked", true);
         $('#starchart_coordinates_enable').prop("checked", true);
@@ -107,6 +109,7 @@ function systemEvents() {
         $('#target_autohide').prop("checked", true);
         $('#timeloc_enable').prop("checked", true);
         $('#system_timeloc').prop("checked", true);
+        $('#leds_enable').prop("checked", true);
     }
 
     $("#_system-status").on("click", function () {
@@ -205,6 +208,17 @@ function systemEvents() {
             setData("config", JSON.stringify({ "use_system_loctime": false }));
         }
     });
+
+    $("#leds_enable").on("change", function () {
+        if ($("#leds_enable").is(':checked')) {
+            ledsControl(true);
+            setData("config", JSON.stringify({ "enable_leds": true }));
+        } else {
+            ledsControl(false);
+            setData("config", JSON.stringify({ "enable_leds": false }));
+        }
+    });
+
 }
 
 function toggleStatus() {
@@ -330,6 +344,25 @@ function systemUpdateInfo() {
             console.log("System info request timed out");
         } else {
             //console.log("System info update requested");
+        }
+    });
+}
+
+function ledsControl(status) {
+    if (status === true) {
+        var action = "ledson"
+    } else if (status === false)  {
+        var action = "ledsoff"
+    } else {
+        return
+    }
+
+    var data = { 'action': action };
+    socket.timeout(5000).emit("system", data, (err) => {
+        if (err) {
+            console.log("LEDs control timed out");
+        } else {
+            //console.log("LEDs control requested");
         }
     });
 }
